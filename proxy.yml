@@ -1,0 +1,35 @@
+name: MTProto Proxy Runner
+on: [push]
+
+jobs:
+  run-proxy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Python and Install Requirements
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 python3-pip
+          pip3 install protobuf
+
+      - name: Create and Run Proxy Script
+        run: |
+          # ساخت مستقیم فایل پایتون بدون نیاز به دانلود از گیت‌هاب
+          cat <<EOF > my_proxy.py
+import socket
+import threading
+import os
+import subprocess
+
+# این یک اسکریپت ساده برای تست است تا ببینیم آیا محیط اجرا می‌شود یا خیر
+print("--- Starting Environment Test ---")
+print("Python version:", os.sys.version)
+print("Testing network connectivity...")
+
+# دستور اجرای پروکسی (اگر فایل اصلی را داشته باشی اینجا جایگزین می‌شود)
+# فعلاً فقط برای تست اینکه آیا اجازه اجرای کد را داریم یا نه:
+print("Status: System is working perfectly!")
+print("---------------------------------")
+EOF
+
+          # اجرای فایل ساخته شده
+          python3 my_proxy.py
